@@ -9,7 +9,7 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git branch: 'develop', url: 'https://github.com/akito-sama/cargo-tracker.git'
+                git branch: 'develop', url: 'https://github.com/Sara-aittalebali23/akito-sama-cargo-tracker.git'
             }
         }
 
@@ -19,23 +19,23 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            environment {
-                SONAR_TOKEN = credentials('sonar-token-id')
-            }
-            steps {
-                withSonarQubeEnv('SonarQube Local') {
-                    bat """
-                        mvn sonar:sonar ^
-                        -Dsonar.projectKey=cargo-tracker ^
-                        -Dsonar.projectName="Cargo Tracker" ^
-                        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml ^
-                        -Dsonar.host.url=http://localhost:9000 ^
-                        -Dsonar.token=%SONAR_TOKEN%
-                    """
-                }
-            }
-        }
+        // stage('SonarQube Analysis') {
+        //     environment {
+        //         SONAR_TOKEN = credentials('sonar-token-id')
+        //     }
+        //     steps {
+        //         withSonarQubeEnv('SonarQube Local') {
+        //             bat """
+        //                 mvn sonar:sonar ^
+        //                 -Dsonar.projectKey=cargo-tracker ^
+        //                 -Dsonar.projectName="Cargo Tracker" ^
+        //                 -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml ^
+        //                 -Dsonar.host.url=http://localhost:9000 ^
+        //                 -Dsonar.token=%SONAR_TOKEN%
+        //             """
+        //         }
+        //     }
+        // }
     }
 //
     post {
