@@ -9,7 +9,7 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git branch: 'develop', url: 'https://github.com/Sara-aittalebali23/akito-sama-cargo-tracker.git'
+                git branch: 'main', url: 'https://github.com/Sara-aittalebali23/akito-sama-cargo-tracker.git'
             }
         }
 
