@@ -12,7 +12,7 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/Sara-aittalebali23/akito-sama-cargo-tracker.git'
             }
         }
-
+// test de webhook
         stage('Build & Test with Coverage') {
             steps {
                 bat 'mvn clean verify'
