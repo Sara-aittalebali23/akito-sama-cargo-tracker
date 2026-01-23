@@ -38,6 +38,7 @@ pipeline {
         // }
     }
 //
+// this to check if everything still working 
     post {
         success {
             echo 'Build et analyse terminés avec succès !'
